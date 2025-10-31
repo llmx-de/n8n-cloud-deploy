@@ -108,21 +108,16 @@ echo "========================================="
 echo ""
 echo "Files downloaded to: $INSTALL_DIR"
 echo ""
-echo "Next steps:"
-echo "  1. cd $INSTALL_DIR"
-echo "  2. ./provision-cloud.sh"
+echo "Starting deployment in 3 seconds..."
+echo "Press Ctrl+C to cancel and deploy later"
 echo ""
-echo "Or run deployment now:"
-read -p "Start deployment now? (y/N): " start_now
 
-if [ "$start_now" = "y" ] || [ "$start_now" = "Y" ]; then
-    echo ""
-    echo "Starting deployment..."
-    echo ""
-    ./provision-cloud.sh
-else
-    echo ""
-    echo "You can start the deployment anytime by running:"
-    echo "  cd $INSTALL_DIR && ./provision-cloud.sh"
-    echo ""
-fi
+# Give user 3 seconds to cancel
+sleep 1 && echo "3..." || exit 0
+sleep 1 && echo "2..." || exit 0
+sleep 1 && echo "1..." || exit 0
+
+echo ""
+echo "🚀 Starting deployment..."
+echo ""
+./provision-cloud.sh
