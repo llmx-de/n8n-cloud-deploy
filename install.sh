@@ -75,7 +75,17 @@ echo ""
 echo "Downloading configuration templates..."
 download_file "templates/docker-compose.yml" || exit 1
 download_file "templates/Caddyfile" || exit 1
-download_file "templates/.env" || exit 1
+
+# .env file - create inline as GitHub doesn't serve hidden files well via raw URLs
+echo "Creating templates/.env..."
+cat > "templates/.env" << 'EOF'
+N8N_HOST=__DOMAIN_NAME__
+N8N_PORT=5678
+N8N_PROTOCOL=https
+WEBHOOK_URL=https://__DOMAIN_NAME__/
+GENERIC_TIMEZONE=Europe/Berlin
+EOF
+echo "✓ Created: templates/.env"
 
 # Download documentation
 echo ""
